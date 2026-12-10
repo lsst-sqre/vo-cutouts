@@ -11,7 +11,8 @@ classifiers = [
     "Development Status :: 5 - Production/Stable",
     "Programming Language :: Python",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
     "Natural Language :: English",
     "Operating System :: POSIX",
     "Private :: Do Not Upload",
@@ -19,7 +20,7 @@ classifiers = [
 ]
 # The backend worker runs on the stack container, so the supported version
 # cannot be later than the version of Python shipped with that container.
-requires-python = ">=3.12"
+requires-python = ">=3.13"
 dependencies = [
     "astropy>=7.1",
     "fastapi>=0.100",
@@ -52,6 +53,7 @@ dev = [
     "pytest",
     "pytest-asyncio",
     "pytest-cov",
+    "pytest-httpx2",
     "pytest-sugar",
     "pytest-timeout",
     "respx",
@@ -124,6 +126,9 @@ warn_required_dynamic_aliases = true
 [tool.pytest.ini_options]
 asyncio_default_fixture_loop_scope = "function"
 asyncio_mode = "strict"
+markers = [
+    "httpx2: implemented by pytest-httpx2 but not registered correctly"
+]
 # The python_files setting is not for test detection (pytest will pick up any
 # test files named *_test.py without this setting) but to enable special
 # assert processing in any non-test supporting files under tests.  We

@@ -8,7 +8,7 @@ import pytest_asyncio
 import respx
 from asgi_lifespan import LifespanManager
 from fastapi import FastAPI
-from httpx import ASGITransport, AsyncClient
+from httpx2 import ASGITransport, AsyncClient
 from safir.arq import MockArqQueue
 from safir.testing.gcs import MockStorageClient, patch_google_storage
 from safir.testing.slack import MockSlackWebhook, mock_slack_webhook
@@ -16,6 +16,14 @@ from safir.testing.uws import MockUWSJobRunner, MockWobbly, patch_wobbly
 
 from vocutouts import main
 from vocutouts.config import config, uws
+
+
+def pytest_collection_modifyitems(
+    config: pytest.Config,
+    items: list[pytest.Item],
+) -> None:
+    for item in items:
+        item.add_marker(pytest.mark.httpx2(assert_all_called=False))
 
 
 @pytest_asyncio.fixture
@@ -61,15 +69,15 @@ def mock_google_storage() -> Iterator[MockStorageClient]:
 
 
 @pytest.fixture(autouse=True)
-def mock_slack(respx_mock: respx.Router) -> MockSlackWebhook:
+def mock_slack(httpx2_mock: respx.Router) -> MockSlackWebhook:
     assert config.slack_webhook
     webhook = config.slack_webhook.get_secret_value()
-    return mock_slack_webhook(webhook, respx_mock)
+    return mock_slack_webhook(webhook, httpx2_mock)
 
 
 @pytest.fixture
-def mock_wobbly(respx_mock: respx.Router) -> MockWobbly:
-    return patch_wobbly(respx_mock, str(config.wobbly_url))
+def mock_wobbly(httpx2_mock: respx.Router) -> MockWobbly:
+    return patch_wobbly(httpx2_mock, str(config.wobbly_url))
 
 
 @pytest_asyncio.fixture
