@@ -6,6 +6,13 @@ Find changes for the upcoming release in the project's [changelog.d directory](h
 
 <!-- scriv-insert-here -->
 
+<a id='changelog-5.1.2'></a>
+## 5.1.2 (2026-12-11)
+
+### Bug fixes
+
+- Update the cutout backend to the `w_2026_50` weekly, which includes performance improvements for the cutout code.
+
 <a id='changelog-5.1.1'></a>
 ## 5.1.1 (2026-08-20)
 

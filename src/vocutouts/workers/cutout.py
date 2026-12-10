@@ -6,7 +6,7 @@ the arq worker definition. Only this module is allowed to use stack packages.
 
 import os
 from datetime import timedelta
-from urllib.parse import urlparse
+from urllib.parse import urlsplit
 from uuid import UUID
 
 import structlog
@@ -274,7 +274,7 @@ def cutout(
 
     # Return the result.
     result_url = result.geturl()
-    result_scheme = urlparse(result_url).scheme
+    result_scheme = urlsplit(result_url).scheme
     if result_scheme not in ("gs", "s3"):
         msg = f"Backend returned URL with scheme {result_scheme}, not gs or s3"
         raise WorkerFatalError(msg, f"URL: {result_url}")
