@@ -27,6 +27,10 @@ USER appuser
 # image.
 ENV SHELL=/bin/bash
 
+# EUPS tries to write to the home directory during startup. Move its
+# directory to something writable.
+ENV EUPS_USERDATA=/tmp/eups
+
 # Start the arq worker.
 WORKDIR /
 CMD ["/start-worker.sh"]
