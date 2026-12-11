@@ -22,6 +22,11 @@ RUN useradd --create-home appuser
 # Switch to the non-root user.
 USER appuser
 
+# loadLSST.bash derives the conda shell type from $SHELL, and conda does
+# not support "sh", which is the login shell of some users in the base
+# image.
+ENV SHELL=/bin/bash
+
 # Start the arq worker.
 WORKDIR /
 CMD ["/start-worker.sh"]
